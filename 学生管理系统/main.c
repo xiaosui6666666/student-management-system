@@ -30,7 +30,7 @@ mainmenu:
 		system("cls\n");
 		switch (choice1) {
 		case 0:
-			
+			goto mainmenu;
 			break;
 		case 1: {//²éÑ¯¹¦ÄÜ
 			
