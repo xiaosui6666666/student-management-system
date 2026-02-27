@@ -34,10 +34,11 @@ mainmenu:
 			break;
 		case 1: {//查询功能
 			
-			break;
 		}
 		case 2: {//注册功能
-			
+			registerUser();
+			system("cls");
+			goto start;
 			break;
 		}
 		case 3://忘记密码
