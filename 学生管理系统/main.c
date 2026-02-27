@@ -291,7 +291,13 @@ mainmenu:
 						}
 						break;
 					}case 4: {
-						
+						List_key list_key;
+						list_key.head_key = NULL;
+						readKey(&list_key);
+
+						printKey(&list_key);
+						system("pause");
+						system("cls");
 						break;
 					}
 					case 5: {
