@@ -47,10 +47,18 @@ mainmenu:
 				while (sign) {
 					switch (studentMenu()) {
 					case 0:
-						
+						goto mainmenu;
 						break;
 					case 1: {
-						
+						Node* node = findStudent1(&list, id);
+						if (!node) {
+							printf("没有找到该学生");
+							break;
+						}
+						else {
+							printf("*   学号    *   姓名   *   语文    *    数学    *    英语    *\n");
+							printf("* %llu     *    %s    *    %.1f   *     %.1f   *     %.1f   *\n", node->stu.number, node->stu.name, node->stu.chinese, node->stu.math, node->stu.english);
+						}
 						break;
 					}
 					case 2: {
