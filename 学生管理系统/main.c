@@ -72,7 +72,7 @@ mainmenu:
 						break;
 					}
 					case 3:
-						
+						printStudent(&list);
 						break;
 					}
 
