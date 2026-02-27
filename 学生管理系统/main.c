@@ -119,7 +119,54 @@ mainmenu:
 			goto mainmenu;
 			break;
 		case 1: {
+			char* id = NULL;
+			int isLogin = login_teacher();
+			system("cls");
+
+			if (isLogin) {
+				List list;
+				list.head = NULL;
+				list.size = 0;
+				readStudent(&list);
+
+				int sign = 1;
+				while (sign) {
+				teacher:
+					switch (teacherMenu()) {
+					case 0:
+						goto mainmenu;
+						break;
+					case 1:
+						
+						break;
+					case 2:
+						
+						break;
+					case 3:
+						
+						break;
+					case 4: {
+						
+						break;
+					}
+					case 5:
+						
+						break;
+					case 6:
+						
+						break;
+					}
+
+					if (sign) {
+						system("pause");
+
+						system("cls\n");
+					}
+				}
+				
+			}
 			
+			break;
 		}
 		case 2: {
 			registerteacher();
