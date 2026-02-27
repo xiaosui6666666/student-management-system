@@ -214,7 +214,26 @@ mainmenu:
 		int choice1;
 		scanf("%d", &choice1);
 		system("cls\n");
-
+		switch (choice1) {
+		case 0:
+			goto mainmenu;
+			break;
+		case 1: {
+			
+			break;
+		}
+		case 2: {
+			registerManager();
+			system("cls");
+			goto start;
+			break;
+		}
+		case 3://Íü¼ÇÃÜÂë
+		{
+			
+			break;
+		}
+		}
 	}
 
 	return 0;
