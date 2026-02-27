@@ -151,7 +151,7 @@ mainmenu:
 							printf("±£´æ³É¹¦");*/
 							/*break;*/
 					case 3:
-						
+						studentNumber(&list);
 						break;
 					case 4: {
 						
