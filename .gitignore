@@ -1,0 +1,20 @@
+# Visual Studio 2022 缓存/配置
+.vs/
+*.user
+*.suo
+
+# C 语言编译产物
+*.obj
+*.ilk
+*.exe
+*.pdb
+*.idb
+*.pch
+*.dll
+*.lib
+x64/
+Debug/
+Release/
+
+# 日志/临时文件
+*.log
