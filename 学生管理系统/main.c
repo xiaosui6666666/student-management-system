@@ -271,11 +271,21 @@ mainmenu:
 					}case 3: {
 						switch (managerselectId()) {
 						case 1: {//É¾³ıÑ§ÉúÕËºÅ
-							
+							List_key list_key;
+							list_key.head_key = NULL;
+
+							deleteuser(&list_key);
+							system("pause");
+							system("cls");
 							break;
 						}
 						case 2: {//É¾³ıÀÏÊ¦ÕËºÅ
-							
+							List_key list_key;
+							list_key.head_key = NULL;
+
+							deleteteacher(&list_key);
+							system("pause");
+							system("cls");
 							break;
 						}
 						}
