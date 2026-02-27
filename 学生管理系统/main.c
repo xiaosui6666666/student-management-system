@@ -62,7 +62,13 @@ mainmenu:
 						break;
 					}
 					case 2: {
-						
+						int rank = scoreRank1(&list, id);
+						if (!rank) {
+							printf("没有查询到该学生\n");
+						}
+						else {
+							printf("你的总分排名为: %d\n", rank);
+						}
 						break;
 					}
 					case 3:
