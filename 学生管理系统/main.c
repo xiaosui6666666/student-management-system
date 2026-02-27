@@ -250,11 +250,20 @@ mainmenu:
 					case 2: {
 						switch (managerselectId()) {
 						case 1: {//修改学生账号
-							
+							List_key list_key;
+							list_key.head_key = NULL;
+
+							fixuser(&list_key);
+							system("pause");
+							system("cls");
 							break;
 						}
 						case 2: {//修改老师账号
-							
+							List_key list_key;
+							list_key.head_key = NULL;
+							fixteacher(&list_key);
+							system("pause");
+							system("cls");
 							break;
 						}
 						}
