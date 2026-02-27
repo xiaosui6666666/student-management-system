@@ -154,7 +154,14 @@ mainmenu:
 						studentNumber(&list);
 						break;
 					case 4: {
-						
+						Node* node = findStudent(&list);
+						if (!node) {
+							printf("没有找到该学生");
+							break;
+						}
+						else {
+							printf("* %llu     *    %s    *    %.1f   *     %.1f   *     %.1f   *\n", node->stu.number, node->stu.name, node->stu.chinese, node->stu.math, node->stu.english);
+						}
 						break;
 					}
 					case 5:
