@@ -33,7 +33,43 @@ mainmenu:
 			goto mainmenu;
 			break;
 		case 1: {//查询功能
-			
+			char* id = NULL;
+			int isLogin = loginUser(&id);//id 二级指针
+			system("cls");
+
+			if (isLogin) {//查询具体，成功登录
+				List list;
+				list.head = NULL;
+				list.size = 0;
+				readStudent(&list);//具体查询时添加read
+
+				int sign = 1;
+				while (sign) {
+					switch (studentMenu()) {
+					case 0:
+						
+						break;
+					case 1: {
+						
+						break;
+					}
+					case 2: {
+						
+						break;
+					}
+					case 3:
+						
+						break;
+					}
+
+					system("pause");
+					system("cls\n");
+				}
+			}
+			else {
+				printf("登录失败!");
+			}
+			break;
 		}
 		case 2: {//注册功能
 			registerUser();
