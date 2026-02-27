@@ -131,13 +131,16 @@ mainmenu:
 
 				int sign = 1;
 				while (sign) {
-				teacher:
+					teacher:
 					switch (teacherMenu()) {
 					case 0:
 						goto mainmenu;
 						break;
 					case 1:
-						
+						entryStudent(&list);
+						sort(&list);
+						saveStudent(&list);
+						printf("±£´æ³É¹¦\n");
 						break;
 					case 2:
 						
@@ -165,7 +168,9 @@ mainmenu:
 				}
 				
 			}
-			
+			else {
+				printf("µÇÂ¼Ê§°Ü!");
+			}
 			break;
 		}
 		case 2: {
