@@ -93,7 +93,13 @@ mainmenu:
 		}
 		case 3://Íü¼ÇÃÜÂë
 		{
-			
+			List_key list_key;
+			list_key.head_key = NULL;
+
+			fixuser(&list_key);
+			system("pause");
+			system("cls");
+			goto start;
 			break;
 		}
 		}
