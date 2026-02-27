@@ -143,8 +143,13 @@ mainmenu:
 						printf("保存成功\n");
 						break;
 					case 2:
-						
+						printStudent(&list);
 						break;
+						/*case 3:*/
+							/*sort(&list);*/
+							/*saveStudent(&list);
+							printf("保存成功");*/
+							/*break;*/
 					case 3:
 						
 						break;
