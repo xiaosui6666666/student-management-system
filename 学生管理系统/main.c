@@ -219,7 +219,72 @@ mainmenu:
 			goto mainmenu;
 			break;
 		case 1: {
-			
+			char* id = NULL;
+			int isLogin = login_manager();
+			system("cls");
+
+			if (isLogin) {
+
+				while (1) {
+				sign1:
+					switch (manageMenu()) {
+					case 0:
+						goto mainmenu;
+						break;
+					case 1: {
+						switch (managerselectId()) {
+						case 1: {
+							registerUser();
+							system("pause");
+							system("cls");
+							goto sign1;
+						}
+						case 2: {
+							registerteacher();
+							system("pause");
+							system("cls");
+							goto sign1;
+						}
+						}
+					}
+					case 2: {
+						switch (managerselectId()) {
+						case 1: {//修改学生账号
+							
+							break;
+						}
+						case 2: {//修改老师账号
+							
+							break;
+						}
+						}
+						break;
+					}case 3: {
+						switch (managerselectId()) {
+						case 1: {//删除学生账号
+							
+							break;
+						}
+						case 2: {//删除老师账号
+							
+							break;
+						}
+						}
+						break;
+					}case 4: {
+						
+						break;
+					}
+					case 5: {
+						
+						break;
+					}
+					}
+				}
+			}
+			else {
+				printf("登录失败！");
+			}
 			break;
 		}
 		case 2: {
