@@ -295,7 +295,7 @@ mainmenu:
 						break;
 					}
 					case 5: {
-						
+						goto teacher;
 						break;
 					}
 					}
