@@ -168,7 +168,8 @@ mainmenu:
 						alterStudent(&list);
 						break;
 					case 6:
-						
+						deleteStudent(&list);
+						printf("É¾³ý³É¹¦\n");
 						break;
 					}
 
