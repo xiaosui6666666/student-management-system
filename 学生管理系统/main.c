@@ -165,7 +165,7 @@ mainmenu:
 						break;
 					}
 					case 5:
-						
+						alterStudent(&list);
 						break;
 					case 6:
 						
