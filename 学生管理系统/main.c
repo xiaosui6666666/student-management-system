@@ -114,7 +114,24 @@ mainmenu:
 		int choice1;
 		scanf("%d", &choice1);
 		system("cls\n");
-
+		switch (choice1) {
+		case 0:
+			goto mainmenu;
+			break;
+		case 1: {
+			
+		}
+		case 2: {
+			registerteacher();
+			system("cls");
+			goto start;
+			break;
+		}
+		case 3://忘记密码
+		{
+			
+		}
+		}
 	}
 
 	if (choice == 3) {//管理员端
