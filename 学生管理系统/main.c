@@ -163,6 +163,7 @@ mainmenu:
 					}
 					case 5:
 						alterStudent(&list);
+						saveStudent(&list);
 						break;
 					case 6:
 						deleteStudent(&list);
