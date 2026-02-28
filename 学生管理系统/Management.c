@@ -850,9 +850,6 @@ void fixuser(List_key* list_key) {
 	}
 	fclose(fp);
 
-	fp = fopen("user", "w");
-	if (fp != NULL) fclose(fp);
-
 	//修改
 	char buffer[32];
 	printf("请输入账号>");
@@ -885,7 +882,7 @@ void fixuser(List_key* list_key) {
 		fprintf(fp1, "%s %s\n", cur1->pas.id, cur1->pas.key);
 		cur1 = cur1->next;
 	}
-	fclose(fp1);  // 关闭文件，必须加！
+	fclose(fp1);
 }
 
 void deleteuser(List_key* list_key) {
