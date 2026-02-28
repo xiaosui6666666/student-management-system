@@ -86,7 +86,7 @@ void printStudent(List* list)
 void saveStudent(List* list)
 {
 	//打开文件
-	FILE* fp = fopen("学生数据", "a+");
+	FILE* fp = fopen("学生数据", "w");
 	if (!fp) {
 		perror("打开失败");
 		return;

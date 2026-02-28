@@ -120,6 +120,7 @@ mainmenu:
 			goto mainmenu;
 			break;
 		case 1: {
+
 			char* id = NULL;
 			int isLogin = login_teacher();
 			system("cls");
@@ -131,8 +132,8 @@ mainmenu:
 				readStudent(&list);//把文本文件存在链表中
 
 				int sign = 1;
-				while (sign) {
-					teacher:
+				while (sign) {//循环使用功能页面
+					teacher: 
 					switch (teacherMenu()) {
 					case 0:
 						goto mainmenu;
@@ -146,11 +147,6 @@ mainmenu:
 					case 2:
 						printStudent(&list);
 						break;
-						/*case 3:*/
-							/*sort(&list);*/
-							/*saveStudent(&list);
-							printf("保存成功");*/
-							/*break;*/
 					case 3:
 						studentNumber(&list);
 						break;
@@ -186,6 +182,7 @@ mainmenu:
 				printf("登录失败!");
 			}
 			break;
+
 		}
 		case 2: {
 			registerteacher();
