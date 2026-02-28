@@ -107,6 +107,7 @@ mainmenu:
 
 	//----------------------------------------------------------------------------
 	if (choice == 2) {//老师端
+		start1: 
 		printf("**************1.登录***************\n");
 		printf("**************2.注册***************\n");
 		printf("**************3.忘记密码***********\n");
@@ -127,7 +128,7 @@ mainmenu:
 				List list;
 				list.head = NULL;
 				list.size = 0;
-				readStudent(&list);
+				readStudent(&list);//把文本文件存在链表中
 
 				int sign = 1;
 				while (sign) {
@@ -189,7 +190,7 @@ mainmenu:
 		case 2: {
 			registerteacher();
 			system("cls");
-			goto start;
+			goto start1;
 			break;
 		}
 		case 3://忘记密码
@@ -200,7 +201,7 @@ mainmenu:
 			fixteacher(&list_key);
 			system("pause");
 			system("cls");
-			goto start;
+			goto start1;
 			break;
 		}
 		}
