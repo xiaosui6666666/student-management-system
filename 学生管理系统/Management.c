@@ -296,8 +296,12 @@ void deleteStudent(List* list)
 			prev->next = cur->next;//后序节点
 		}
 		free(cur);
+		printf("删除成功\n");
+		(list->size)--;
 	}
-	(list->size)--;
+	else {
+		printf("删除失败\n");
+	}
 
 	return;
 }
