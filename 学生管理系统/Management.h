@@ -91,3 +91,10 @@ void deleteuser(List_key* list_key);
 void deleteteacher(List_key* list_key);
 
 void fixmanager(List_key* list_key);
+
+// 分页打印学生信息（新增）
+void printStudentByPage(List* list, int pageNum, int pageSize);
+// 计算总页数（新增）
+int getTotalPages(List* list, int pageSize);
+// 分页交互菜单（新增）
+void studentPageMenu(List* list);

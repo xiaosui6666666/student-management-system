@@ -107,7 +107,7 @@ mainmenu:
 
 	//----------------------------------------------------------------------------
 	if (choice == 2) {//老师端
-		start1: 
+	start1:
 		printf("**************1.登录***************\n");
 		printf("**************2.注册***************\n");
 		printf("**************3.忘记密码***********\n");
@@ -133,7 +133,7 @@ mainmenu:
 
 				int sign = 1;
 				while (sign) {//循环使用功能页面
-					teacher: 
+				teacher:
 					switch (teacherMenu()) {
 					case 0:
 						goto mainmenu;
@@ -146,10 +146,10 @@ mainmenu:
 						break;
 					case 2:
 						system("cls\n");
-						printStudent(&list);
+						studentPageMenu(&list); // 替换为分页菜单
 						break;
 					case 3:
-						studentNumber(&list);
+						studentPageMenu(&list); // 替换为分页菜单
 						break;
 					case 4: {
 						Node* node = findStudent(&list);
@@ -178,7 +178,7 @@ mainmenu:
 						system("cls\n");
 					}
 				}
-				
+
 			}
 			else {
 				printf("登录失败!");

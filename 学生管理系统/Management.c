@@ -41,7 +41,7 @@ int studentMenu()
 	printf("*        1. 查询成绩信息           *\n");
 	printf("*        2. 查询成绩排名           *\n");
 	printf("*        3. 查询班级成绩           *\n");
-	printf("*        0. 返回主菜单              *\n");
+	printf("*        0. 返回主菜单             *\n");
 	printf("************************************\n");
 	int select = -1;
 	scanf("%d", &select);
@@ -519,7 +519,7 @@ int login_teacher() {
 		printf("登录失败！暂无任何注册账号！\n");
 		return;
 	}
-	
+
 	while (fscanf(fp, "%s %s", file_id, file_key) != EOF) {
 		if (strcmp(file_id, id) == 0 && strcmp(file_key, key) == 0) {
 			isLogin = 1;
@@ -1105,4 +1105,104 @@ void fixmanager(List_key* list_key) {
 		cur1 = cur1->next;
 	}
 	fclose(fp1);  // 关闭文件，必须加！
+}
+
+// 计算总页数
+int getTotalPages(List* list, int pageSize) {
+	if (list->size == 0 || pageSize <= 0) return 0;
+	int totalPages = list->size / pageSize;
+	if (list->size % pageSize != 0) {
+		totalPages++;
+	}
+	return totalPages;
+}
+
+// 分页打印学生信息
+void printStudentByPage(List* list, int pageNum, int pageSize) {
+	if (list->head == NULL || pageNum <= 0 || pageSize <= 0) {
+		printf("无学生信息可展示！\n");
+		return;
+	}
+
+	int totalPages = getTotalPages(list, pageSize);
+	if (pageNum > totalPages) {
+		printf("页码超出范围！总页数：%d\n", totalPages);
+		return;
+	}
+
+	// 计算当前页起始/结束位置
+	int start = (pageNum - 1) * pageSize;
+	int end = pageNum * pageSize;
+	int currentIndex = 0;
+
+	printf("---------- 第 %d 页 / 总 %d 页 (每页 %d 条) ----------\n", pageNum, totalPages, pageSize);
+	printf("* %-10s * %-10s * %-8s * %-8s * %-8s *\n", "学号", "姓名", "语文", "数学", "英语");
+
+	Node* cur = list->head;
+	while (cur != NULL) {
+		if (currentIndex >= start && currentIndex < end) {
+			printf("* %-10llu * %-10s * %-8.1f * %-8.1f * %-8.1f *\n",
+				cur->stu.number, cur->stu.name, cur->stu.chinese,
+				cur->stu.math, cur->stu.english);
+		}
+		currentIndex++;
+		cur = cur->next;
+	}
+	printf("---------------------------------------------\n");
+}
+
+// 分页交互菜单（处理翻页逻辑）
+void studentPageMenu(List* list) {
+	int pageSize = 5; // 每页默认展示5条，可自定义
+	int totalPages = getTotalPages(list, pageSize);
+	if (totalPages == 0) {
+		printf("暂无学生信息！\n");
+		return;
+	}
+
+	int currentPage = 1;
+	int choice;
+	while (1) {
+		system("cls");
+		printStudentByPage(list, currentPage, pageSize);
+		printf("分页操作：\n");
+		printf("1. 上一页\n2. 下一页\n3. 跳转到指定页码\n0. 退出分页\n请选择：");
+		scanf("%d", &choice);
+
+		switch (choice) {
+		case 1: // 上一页
+			if (currentPage > 1) {
+				currentPage--;
+			}
+			else {
+				printf("已是第一页！\n");
+				system("pause");
+			}
+			break;
+		case 2: // 下一页
+			if (currentPage < totalPages) {
+				currentPage++;
+			}
+			else {
+				printf("已是最后一页！\n");
+				system("pause");
+			}
+			break;
+		case 3: // 跳转指定页码
+			printf("请输入要跳转的页码（1-%d）：", totalPages);
+			scanf("%d", &currentPage);
+			if (currentPage < 1 || currentPage > totalPages) {
+				printf("页码无效！\n");
+				currentPage = 1; // 重置为第一页
+				system("pause");
+			}
+			break;
+		case 0: // 退出
+			return;
+		default:
+			printf("输入错误，请重新选择！\n");
+			system("pause");
+			break;
+		}
+	}
 }
