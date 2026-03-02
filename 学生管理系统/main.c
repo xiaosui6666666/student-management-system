@@ -56,8 +56,8 @@ mainmenu:
 							break;
 						}
 						else {
-							printf("*   学号    *   姓名   *   语文    *    数学    *    英语    *\n");
-							printf("* %llu     *    %s    *    %.1f   *     %.1f   *     %.1f   *\n", node->stu.number, node->stu.name, node->stu.chinese, node->stu.math, node->stu.english);
+							printf("* %-10s * %-10s * %-8s * %-8s * %-8s *\n", "学号", "姓名", "语文", "数学", "英语");
+							printf("* %-10llu * %-10s * %-8.1f * %-8.1f * %-8.1f *\n", node->stu.number, node->stu.name, node->stu.chinese, node->stu.math, node->stu.english);
 						}
 						break;
 					}
@@ -145,6 +145,7 @@ mainmenu:
 						printf("保存成功\n");
 						break;
 					case 2:
+						system("cls\n");
 						printStudent(&list);
 						break;
 					case 3:
@@ -295,7 +296,6 @@ mainmenu:
 						readKey(&list_key);
 
 						printKey(&list_key);
-						system("pause");
 						system("cls");
 						break;
 					}
@@ -307,7 +307,9 @@ mainmenu:
 				}
 			}
 			else {
-				printf("登录失败！");
+				printf("登录失败！\n");
+				system("pause");
+				system("cls");
 			}
 			break;
 		}

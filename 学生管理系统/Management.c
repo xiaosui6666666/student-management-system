@@ -73,11 +73,10 @@ void entryStudent(List* list)
 
 void printStudent(List* list)
 {
-	printf("*********************************\n");
-	printf("*   学号    *   姓名   *   语文    *    数学    *    英语    *\n");
+	printf("* %-10s * %-10s * %-8s * %-8s * %-8s *\n", "学号", "姓名", "语文", "数学", "英语");
 	Node* cur = list->head;
 	while (cur != NULL) {
-		printf("* %llu     *    %s    *    %.1f   *     %.1f   *     %.1f   *\n", cur->stu.number, cur->stu.name, cur->stu.chinese, cur->stu.math, cur->stu.english);
+		printf("* %-10llu * %-10s * %-8.1f * %-8.1f * %-8.1f *\n", cur->stu.number, cur->stu.name, cur->stu.chinese, cur->stu.math, cur->stu.english);
 		cur = cur->next;
 	}
 	return;
@@ -520,17 +519,14 @@ int login_teacher() {
 		printf("登录失败！暂无任何注册账号！\n");
 		return;
 	}
-	// 逐行读取文件，匹配账号和密码
+	
 	while (fscanf(fp, "%s %s", file_id, file_key) != EOF) {
-		// 账号和密码都一致，才登录成功
 		if (strcmp(file_id, id) == 0 && strcmp(file_key, key) == 0) {
 			isLogin = 1;
 			break;
 		}
 	}
 	fclose(fp);
-
-	// 根据标记输出结果
 
 	return isLogin;
 }
