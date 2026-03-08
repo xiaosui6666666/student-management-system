@@ -4,7 +4,7 @@ int main() {
     // 设置控制台编码为GBK（解决中文乱码，Windows系统）
     system("chcp 936 > nul");
 
-mainmenu:
+    mainmenu:
     system("cls");
     printFirstmenu();
 

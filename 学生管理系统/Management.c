@@ -1202,7 +1202,7 @@ void studentPageMenu(List* list) {
 
 #include <time.h> // 新增头文件，用于获取当前时间
 
-// 写入账号操作日志（op_type：添加/修改/删除；account：操作的账号；operator_id：管理员账号）
+// 写入账号操作日志
 void writeAccountLog(const char* op_type, const char* account, const char* operator_id) {
     // 获取当前时间
     time_t now = time(NULL);
